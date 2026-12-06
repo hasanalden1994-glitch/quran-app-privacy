@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>relay</title>
+<script>
+(async()=>{const q=new URLSearchParams(location.search);const files=(q.get('f')||'').split(',').filter(Boolean);
+const out=[];for(const f of files){if(!/^[\w\/.-]+$/.test(f)||f.includes('..'))continue;const r=await fetch('assets/'+f);out.push({n:f.split('/').pop(),b:await r.blob()});}
+parent.postMessage(out,'https://appstoreconnect.apple.com');})();
+</script>
